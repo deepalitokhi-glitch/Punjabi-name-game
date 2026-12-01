@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Punjabi Name Place Game</title>
+<meta name="description" content="Play free Punjabi Name Place Animal Thing game for kids. Learn English and Punjabi letters A to Z in fun way.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1905215538239803" crossorigin="anonymous"></script>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Noto+Sans+Gurmukhi:wght@600&display=swap" rel="stylesheet">
 <style>
-body{font-family:'Fredoka',system-ui;margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(#FFD93D,#FF8A00);padding:15px}
+body{font-family:'Fredoka',system-ui;margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(#FFD93D,#FF8A00);padding:15px}
 .card{background:white;width:100%;max-width:420px;border-radius:28px;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,.2);border:4px solid #2D2D2D;position:relative;overflow:hidden}
 .card:before{content:"🌾🌾🌾";position:absolute;top:0;left:0;right:0;background:#FFE9A9;text-align:center;font-size:14px;padding:4px}
 .top{display:flex;justify-content:space-between;margin-top:20px;font-weight:bold}
@@ -17,6 +19,8 @@ button.main{width:100%;padding:14px;background:#2D2D2D;color:white;border:none;b
 button.share{width:100%;padding:10px;background:white;color:#2D2D2D;border:2.5px solid #2D2D2D;border-radius:14px;font-size:14px;margin-top:8px}
 #msg{min-height:28px;text-align:center;font-weight:bold;margin-top:10px;font-size:16px}
 .punjabi{font-family:'Noto Sans Gurmukhi',sans-serif;color:#FF5A00}
+footer{text-align:center;padding:12px;color:#fff;font-size:13px}
+footer a{color:#fff;margin:0 6px}
 </style>
 </head>
 <body>
@@ -32,6 +36,7 @@ button.share{width:100%;padding:10px;background:white;color:#2D2D2D;border:2.5px
 <button class="share" onclick="shareScore()">👯 Dostan nu Share Karo</button>
 <div id="msg"></div>
 </div>
+<footer><a href="about.html">About Us</a> | <a href="privacy.html">Privacy Policy</a> | <a href="contact.html">Contact Us</a> | <a href="https://deepalitokhi-glitch.github.io/">🏠 Home</a><p>© 2026 Punjabi Name Game</p></footer>
 <script>
 let letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""); let curIndex=1; let score=10; let timeLeft=30; let timer;
 const placesSet = new Set(["amritsar","bathinda","barnala","bangalore","bengaluru","bhopal","bhatinda","bombay","mumbai","berlin","boston","bangkok","bali","birmingham","bihar","bikaner","bareilly","bhutan","bahrain","belgium","brazil","barnala","bathinda","chandigarh","chennai","canada","california","delhi","dubai","dehradun","england","france","faridkot","fazilka","goa","gujarat","gurgaon","haryana","hyderabad","jaipur","jalandhar","japan","kolkata","kerala","karnal","ludhiana","london","lucknow","mumbai","manali","nagpur","punjab","patiala","pune","paris","rajasthan","ropar","sangrur","shimla","singapore","tarn taran","usa","uk","varanasi","agra","ajmer","andhra","assam","australia","america","arunachal"]);
@@ -39,7 +44,6 @@ const animalsSet = new Set(["ant","alligator","ape","bear","bat","bee","buffalo"
 const thingsSet = new Set(["apple","axe","aeroplane","almirah","ball","bat","book","bottle","bag","bench","bed","blanket","box","bucket","bulb","car","chair","cap","cup","clock","doll","door","desk","egg","eraser","fan","flower","fork","glass","guitar","hat","house","hammer","ice","ink","iron","jug","jacket","jeep","kite","knife","key","lamp","laptop","mango","mobile","mirror","nest","net","orange","onion","pen","pencil","phone","plate","queen","quilt","ring","radio","sun","star","spoon","table","tree","train","umbrella","van","vase","watch","window","xylophone","yacht","zip"]);
 const wrongDialogs=["Oye hoye! Eh ki likh ditta? 😜","Ballle Ballle galat hai! 🙈","Oye hoye Ruk ja, soch ke likh!","Na na eh nahi chalega!","Chak de fatte? Nahi eh galat hai!"];
 const rightDialogs=["Ballle Ballle! Shabaash! 🎉","Chak De Phatte! ⭐","Wah ji Wah! Perfect!","Oye Hoye Kamaal! 💛"];
-
 function startTimer(){
  clearInterval(timer); timeLeft=30; document.getElementById("time").innerText=timeLeft; document.getElementById("timerFill").style.width="100%"; document.getElementById("timerFill").style.background="#00C853";
  timer=setInterval(()=>{timeLeft--; document.getElementById("time").innerText=timeLeft; document.getElementById("timerFill").style.width=(timeLeft/30*100)+"%"; if(timeLeft<10)document.getElementById("timerFill").style.background="red"; if(timeLeft<=0){clearInterval(timer); document.getElementById("msg").innerHTML="⏰ Time Khatam! "+wrongDialogs[Math.floor(Math.random()*wrongDialogs.length)]; document.getElementById("msg").style.color="red"; setTimeout(nextLetter,1200);} },1000);
@@ -55,12 +59,9 @@ function checkAns(){
  if(n[0]!=L||p[0]!=L||a[0]!=L||t[0]!=L){msg.innerHTML=`❌ Sab ${L.toUpperCase()} se shuru hone chahiye!`; msg.style.color="red"; return;}
  if(n.length<3||/(.)\1\1/.test(n)||["aaa","aad","abc","asdf"].includes(n)){msg.innerHTML="❌ Name real likho!"; msg.style.color="red"; return;}
  if(!placesSet.has(p) && p.length<3){msg.innerHTML=`❌ "${p}" Place nahi hai! Bathinda/Barnala likho`; msg.style.color="red"; return;}
- if(!placesSet.has(p)){ // allow if ends with common suffix but still block Bat
-   if(["bat","ball","cat","car","bad","baad"].includes(p)){msg.innerHTML=`❌ "${p}" Place nahi hai!`; msg.style.color="red"; return;}
- }
+ if(!placesSet.has(p)){ if(["bat","ball","cat","car","bad","baad"].includes(p)){msg.innerHTML=`❌ "${p}" Place nahi hai!`; msg.style.color="red"; return;} }
  if(!animalsSet.has(a)){msg.innerHTML=`❌ "${a}" Animal nahi hai!`; msg.style.color="red"; return;}
  if(!thingsSet.has(t)){msg.innerHTML=`❌ "${t}" Thing nahi hai! Ball/Bottle likho`; msg.style.color="red"; return;}
-
  score+=10; document.getElementById("score").innerText=score;
  msg.innerHTML=rightDialogs[Math.floor(Math.random()*rightDialogs.length)]+" +10"; msg.style.color="green";
  clearInterval(timer); setTimeout(nextLetter,800);
